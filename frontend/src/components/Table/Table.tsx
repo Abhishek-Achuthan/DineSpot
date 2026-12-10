@@ -1,14 +1,15 @@
-import type { TableProps } from "../types"
+import type { TableProps } from "../../types"
+import  styles from './Table.module.css'
 
 const Table = <T,>(props: TableProps<T>) => {
     return (
-        <div className="table-container">
-            <table className="table">
+        <div className={styles["table-container"]}>
+            <table className={styles.table}>
                 <thead>
                     <tr>
                         {props.columns.map((column) =>
                             <th>{column.header}</th>
-                        )};
+                        )}
                     </tr>
                 </thead>
                 <tbody>
