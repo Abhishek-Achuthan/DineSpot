@@ -1,5 +1,5 @@
 import Table from "./components/Table/Table"
-import { restaurentColumns } from "./config/restaurentTable.config"
+import { restaurentColumns } from "./components/Table/restaurentTable.config"
 import type { Restaurent } from "./types";
 
 const restaurants: Restaurent[] = [
@@ -20,10 +20,18 @@ const restaurants: Restaurent[] = [
     },
 ];
 
+const handleEdit = (restaurent :Restaurent) => {
+  console.log('Edit: ',restaurent)
+}
+
+const handleDelete = (restaurent: Restaurent) => {
+  console.log('Delete: ',restaurent)
+}
+
 const App = () => {
   return (
     <div>
-      <Table columns={restaurentColumns} data={restaurants}/>
+      <Table columns={restaurentColumns({onEdit:handleEdit,onDelete:handleDelete})} data={restaurants}/>
     </div>
   )
 }

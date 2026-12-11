@@ -16,3 +16,8 @@ export type TableProps<T> = {
     columns : TableColumn<T>[];
     data : T [];
 }
+
+export type RestaurantHandlers = {
+    onEdit: (restaurant: Restaurent) => void;
+    onDelete: (restaurant: Restaurent) => void;
+};
