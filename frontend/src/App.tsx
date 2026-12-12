@@ -1,5 +1,7 @@
+import { useState } from "react";
 import Table from "./components/Table/Table"
 import { restaurentColumns } from "./components/Table/restaurentTable.config"
+import Modal from "./components/modal/Modal";
 import type { Restaurent } from "./types";
 
 const restaurants: Restaurent[] = [
@@ -28,10 +30,19 @@ const handleDelete = (restaurent: Restaurent) => {
   console.log('Delete: ',restaurent)
 }
 
+
+
 const App = () => {
+  const [isOpen,setIsOpen] = useState(true);
+
   return (
     <div>
-      <Table columns={restaurentColumns({onEdit:handleEdit,onDelete:handleDelete})} data={restaurants}/>
+      {/* <Table columns={restaurentColumns({onEdit:handleEdit,onDelete:handleDelete})} data={restaurants}/> */}
+       <Modal isOpen={isOpen} onClose={()=>setIsOpen(false)} children={
+        <>
+        <h1>Hellooo</h1>
+        <h2>You are gonna build here</h2>
+       </>} />
     </div>
   )
 }

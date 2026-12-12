@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 
+
+//Table types
+
 export type Restaurent = {
     name : string;
     address : string;
@@ -21,3 +24,14 @@ export type RestaurantHandlers = {
     onEdit: (restaurant: Restaurent) => void;
     onDelete: (restaurant: Restaurent) => void;
 };
+
+//Modal types
+
+type ModalPosition = 'center' | 'right' | 'left'
+
+export interface ModalProps {
+    isOpen:boolean;
+    onClose:()=> void;
+    children:ReactNode;
+    position?:ModalPosition
+}
