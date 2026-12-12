@@ -29,7 +29,7 @@ const AddRestaurantForm = () => {
                     type="text"
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="Restaurant Name"
+                    placeholder="Enter restaurant name"
                     name="name"
                 />
             </div>
@@ -40,7 +40,7 @@ const AddRestaurantForm = () => {
                     type="text"
                     value={formData.address}
                     onChange={handleChange}
-                    placeholder="add address..."
+                    placeholder="Enter restaurant address"
                     name="address"
                 />
             </div>
@@ -48,10 +48,10 @@ const AddRestaurantForm = () => {
                 <label htmlFor="restaurant-contact">Contact</label>
                 <input
                     id="restaurant-contact"
-                    type="text"
+                    type="tel"
                     value={formData.contact}
                     onChange={handleChange}
-                    placeholder="enter contact details..."
+                    placeholder="Enter contact number"
                     name="contact"
                 />
             </div>
