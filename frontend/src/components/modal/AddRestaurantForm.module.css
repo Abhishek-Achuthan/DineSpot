@@ -1,0 +1,61 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px;
+}
+
+input:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: inherit;
+}
+
+.form h1 {
+    font-family: monospace;
+    text-align: center;
+}
+
+
+.form_group {
+    display: flex;
+    gap: 6px;
+    flex-direction: column;
+}
+
+.form_group label {
+    font-weight: 900;
+    font-family: monospace;
+    font-size: large;
+}
+
+
+.form_group input {
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.form_button {
+    display: flex;
+    justify-content: center;
+}
+
+.form_button button {
+    padding: 7px 12px 7px 12px;
+    border: 1px solid black;
+    border-radius: 3px;
+    font-family: monospace;
+    font-weight: 500;
+    background-color: rgb(207, 251, 96);
+    transition: 
+        background-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.form_button button:hover {
+    background-color: rgb(203, 255, 92);
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(184, 230, 67, 0.3);
+}
