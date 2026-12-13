@@ -1,7 +1,7 @@
-export interface IBaseRepository<T> {
-    create():Promise<T>;
-    findById():Promise<T | null>;
+export interface IBaseRepository<T,C> {
+    create(data:C):Promise<T>;
+    findById(id:number):Promise<T | null>;
     findAll():Promise<T[]>;
-    delete():Promise<boolean>
-    update(id:string,data:Partial<T>):Promise<T>
+    delete(id:number):Promise<boolean>
+    update(id:number,data:Partial<T>):Promise<T | null>
 }

@@ -1,5 +1,5 @@
 import { DataTypes, Model } from 'sequelize'
-import type { InferAttributes, InferCreationAttributes, CreationOptional } from 'sequelize';
+import type { InferAttributes, InferCreationAttributes, CreationOptional, CreationAttributes } from 'sequelize';
 import { sequelize } from '../config/database.js';
 
 class RestaurantModel extends Model<InferAttributes<RestaurantModel>, InferCreationAttributes<RestaurantModel>> {
@@ -21,5 +21,5 @@ RestaurantModel.init({
     updatedAt: { type: DataTypes.DATE },
 },
     { tableName: 'restaurants', sequelize, timestamps: true ,createdAt:"createdAT",updatedAt:"updatedAt"});
-
+export type RestaurantCreationAttributes = CreationAttributes<RestaurantModel>
 export default RestaurantModel;
