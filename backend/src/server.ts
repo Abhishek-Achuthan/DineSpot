@@ -1,10 +1,14 @@
 import express, { type Response } from 'express';
+import restaurantRoute from './infrastructure/routes/RestaurantRoutes.js'
 import http from 'http';
+import { Routes } from './constants/routes.js';
 
 const app = () => {
     const app = express();
 
     app.use(express.json());
+
+    app.use(Routes.Restaurant.base,restaurantRoute.getRouter())
 
     app.get('/health',(_,res:Response)=>{
         res.status(200).send({success:true});

@@ -3,7 +3,7 @@ import { Routes } from "../../constants/routes.js"
 import { restaurantController } from "../../container/index.js"
 import type { RestaurantController } from "../controllers/RestaurantController.js"
 
-export class RestaurantRoutes {
+class RestaurantRoutes {
     private readonly router : Router
     private readonly _restaurantController : RestaurantController
     constructor() {
@@ -24,3 +24,5 @@ export class RestaurantRoutes {
         return this.router;
     }
 }
+
+export default new RestaurantRoutes()
