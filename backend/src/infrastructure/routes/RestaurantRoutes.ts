@@ -1,12 +1,12 @@
 import { Router } from "express"
 
 export class RestaurantRoutes {
-    private readonly route : Router
+    private readonly router : Router
     constructor() {
-        this.route = Router()
+        this.router = Router()
     }
 
     private _getRoutes() {
-        this.route.post('/')
+        this.router.route('')
     }
 }

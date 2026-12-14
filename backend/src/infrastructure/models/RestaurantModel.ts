@@ -1,6 +1,6 @@
 import { DataTypes, Model } from 'sequelize'
 import type { InferAttributes, InferCreationAttributes, CreationOptional, CreationAttributes } from 'sequelize';
-import { sequelize } from '../config/database.js';
+import { sequelize } from '../../config/database.js';
 
 class RestaurantModel extends Model<InferAttributes<RestaurantModel>, InferCreationAttributes<RestaurantModel>> {
     declare id: CreationOptional<number>;

@@ -1,10 +1,10 @@
-import type { RestaurantEntity } from "../domain/RestaurantEntity.js";
-import type { IRestaurantRepository } from "../interfaces/repositories/IRestaurantRepository.js";
+import type { RestaurantEntity } from "../../domain/RestaurantEntity.js";
+import type { IRestaurantRepository } from "../../application/interfaces/repositories/IRestaurantRepository.js";
 import RestaurantModel from "../models/RestaurantModel.js";
-import type { CreateRestaurantInput } from "../types/RestaurantTypes.js";
+import type { CreateRestaurantInput } from "../../types/RestaurantTypes.js";
 import { BaseRepository } from "./BaseRepository.js";
 import { toRestaurantEntity } from "../mappers/RestaurantMapper.js";
-import type { PaginatedResult } from "../types/types.js";
+import type { PaginatedResult } from "../../types/types.js";
 import { Op } from "sequelize";
 
 export class RestaurantRepository extends BaseRepository<RestaurantEntity, RestaurantModel, CreateRestaurantInput> implements IRestaurantRepository {

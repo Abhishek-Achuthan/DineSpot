@@ -1,5 +1,5 @@
 import { Model, type ModelStatic, type CreationAttributes } from "sequelize";
-import type { IBaseRepository } from "../interfaces/repositories/IBaseRepository.ts";
+import type { IBaseRepository } from "../../application/interfaces/repositories/IBaseRepository.js";
 
 
 

@@ -1,4 +1,4 @@
-import type { RestaurantEntity } from "../domain/RestaurantEntity.js";
+import type { RestaurantEntity } from "../../domain/RestaurantEntity.js";
 import type RestaurantModel from "../models/RestaurantModel.js";
 
 export function toRestaurantEntity (record:RestaurantModel):RestaurantEntity {
@@ -11,3 +11,7 @@ export function toRestaurantEntity (record:RestaurantModel):RestaurantEntity {
         updatedAt:record.updatedAt
     }
 }
+
+
+
+
