@@ -6,8 +6,8 @@ import type { IBaseRepository } from "../interfaces/repositories/IBaseRepository
 export class BaseRepository<T, M extends Model, C extends CreationAttributes<M> = CreationAttributes<M>> implements IBaseRepository<T, C> {
 
     constructor(
-        private readonly model: ModelStatic<M>,
-        private readonly toEntity: (record: M) => T
+        protected readonly model: ModelStatic<M>,
+        protected readonly toEntity: (record: M) => T
     ) { }
 
     async create(data: C): Promise<T> {

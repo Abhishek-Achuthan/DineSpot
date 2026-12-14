@@ -1,8 +1,8 @@
 export interface RestaurantEntity {
-    id:string;
+    id:number;
     restaurantName:string;
     address:string;
     contact:string;
-    createdAt:string;
-    updatedAt:string;
+    createdAt:Date;
+    updatedAt:Date;
 }
