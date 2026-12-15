@@ -1,22 +1,10 @@
-import { AxiosError } from "axios";
 import { RestaurantService } from "../services/RestaurantService.ts"
-import { useState } from "react";
+import { useAsyncOperation } from "./useAsyncOperation.tsx";
 
 export function useDeleteHook() {
-    const [error,setError] = useState('');
+    const { execute, loading, error } = useAsyncOperation(
+        (id: string) => RestaurantService.removeRestaurant(id)
+    );
 
-    const deleteRestaurant = async(id: string) => {
-        try {
-            setError('');
-            await RestaurantService.removeRestaurant(id);
-        } catch (error) {
-            if(error instanceof AxiosError) {
-                setError(error.message);
-            }else if(error instanceof Error){
-                setError(error.message);
-            }
-        }
-    }
-
-    return {deleteRestaurant,error}
+    return { deleteRestaurant: execute, loading, error }
 }
