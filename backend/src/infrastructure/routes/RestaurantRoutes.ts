@@ -14,10 +14,13 @@ class RestaurantRoutes {
 
     private _getRoutes() {
         this.router.route(Routes.Restaurant.root)
-        .post(this._restaurantController.handleCreateRestaurant.bind(this._restaurantController));
+        .post(this._restaurantController.handleCreateRestaurant.bind(this._restaurantController))
+        .get(this._restaurantController.handleFindAllRestaurant.bind(this._restaurantController));
 
         this.router.route(Routes.Restaurant.root_with_id)
-        .patch(this._restaurantController.handleUpdateRestaurant.bind(this._restaurantController));
+        .patch(this._restaurantController.handleUpdateRestaurant.bind(this._restaurantController))
+        .delete(this._restaurantController.handleRemoveRestaurant.bind(this._restaurantController));
+
     }
 
     public getRouter() {
