@@ -2,9 +2,15 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 import createServer from './server.js'
+import { sequelize } from './config/database.js';
 
 const port = process.env.PORT || 8080;
 
-const server = createServer();
+async function startServer() {
+    await sequelize.authenticate();
+    await sequelize.sync();
+    const server = createServer();
+    server.listen(port)
+}
 
-server.listen(port);
+await startServer()

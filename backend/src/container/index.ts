@@ -6,6 +6,7 @@ export const restaurantController =
         serviceContainer.createRestaurantService,
         serviceContainer.updateRestaurantService,
         serviceContainer.findAllRestaurantService,
-        serviceContainer.removeRestaurantService
+        serviceContainer.removeRestaurantService,
+        serviceContainer.findRestaurantService
     )
 

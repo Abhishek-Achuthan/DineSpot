@@ -8,13 +8,15 @@ import { paginationSchema, restaurantSchema, updateRestaurantSchema } from "../.
 import { validateIdSchema } from "../../validators/validateIdSchema.js";
 import type { IFindAllRestaurantService } from "../../application/interfaces/service/IFindAllRestaurantService.js";
 import type { IRemoveRestaurantService } from "../../application/interfaces/service/IRemoveRestaurantService.js";
+import type { IFindRestaurantService } from "../../application/interfaces/service/IFindRestaurantService.js";
 
 export class RestaurantController {
     constructor(
         private readonly _createResaturantService: ICreateRestaurantService,
         private readonly _updateRestaurantService: IUpdateRestaurantService,
         private readonly _findAllRestaurantService: IFindAllRestaurantService,
-        private readonly _removeRestaurantService : IRemoveRestaurantService
+        private readonly _removeRestaurantService : IRemoveRestaurantService,
+        private readonly _findRestaurantService : IFindRestaurantService
     ) { }
 
     async handleCreateRestaurant(req: Request, res: Response, next: NextFunction) {
@@ -57,6 +59,16 @@ export class RestaurantController {
             return responseFormatter(res,HTTP_STATUS.NO_CONTENT);
         } catch (error) {
             next(error)
+        }
+    }
+
+    async handleFindRestaurantService(req:Request,res:Response,next:NextFunction) {
+        try {
+            const id = validateIdSchema.parse(req.params.id);
+            const restaurant = await this._findRestaurantService.execute(id);
+            return responseFormatter(res,HTTP_STATUS.OK,null,restaurant);
+        } catch (error) {
+            next(error);
         }
     }
 }

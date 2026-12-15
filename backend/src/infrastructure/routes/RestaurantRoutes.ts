@@ -19,7 +19,8 @@ class RestaurantRoutes {
 
         this.router.route(Routes.Restaurant.root_with_id)
         .patch(this._restaurantController.handleUpdateRestaurant.bind(this._restaurantController))
-        .delete(this._restaurantController.handleRemoveRestaurant.bind(this._restaurantController));
+        .delete(this._restaurantController.handleRemoveRestaurant.bind(this._restaurantController))
+        .get(this._restaurantController.handleFindRestaurantService.bind(this._restaurantController));
 
     }
 
