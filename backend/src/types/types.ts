@@ -9,7 +9,7 @@ export type PaginatedResult<T> = {
 
 export type ApiResponse<T> ={
     success : boolean,
-    message : string;
+    message?: string | null,
     statusCode : number;
     data?: T
 }

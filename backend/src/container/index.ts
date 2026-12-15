@@ -4,6 +4,8 @@ import { RestaurantController } from "../infrastructure/controllers/RestaurantCo
 export const restaurantController =
     new RestaurantController(
         serviceContainer.createRestaurantService,
-        serviceContainer.updateRestaurantService
+        serviceContainer.updateRestaurantService,
+        serviceContainer.findAllRestaurantService,
+        serviceContainer.removeRestaurantService
     )
 

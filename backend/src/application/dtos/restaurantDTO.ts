@@ -10,5 +10,12 @@ export interface UpdateRestaurantDTO {
     contact?:string
 }
 
+export interface GetAllRestaurantDTO {
+    page: number;
+    limit: number;
+    query?: string | undefined;
+}
+
+
 
 
