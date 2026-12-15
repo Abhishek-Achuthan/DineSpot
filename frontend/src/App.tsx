@@ -2,32 +2,15 @@ import { useState } from "react";
 import Table from "./components/Table/Table"
 import { restaurentColumns } from "./components/Table/restaurentTable.config"
 import Modal from "./components/modal/Modal";
-import type { Restaurent } from "./types";
 import AddRestaurantForm from "./components/modal/AddRestaurantForm";
 
-const restaurants: Restaurent[] = [
-  {
-    name: "Burger House",
-    address: "Thrissur",
-    contact_info: "9876543210",
-  },
-  {
-    name: "Pizza Corner",
-    address: "Kochi",
-    contact_info: "9876543211",
-  },
-  {
-    name: "Food Palace",
-    address: "Calicut",
-    contact_info: "9876543212",
-  },
-];
 
-const handleEdit = (restaurent: Restaurent) => {
+
+const handleEdit = (restaurent: Restaurant) => {
   console.log('Edit: ', restaurent)
 }
 
-const handleDelete = (restaurent: Restaurent) => {
+const handleDelete = (restaurent: Restaurant) => {
   console.log('Delete: ', restaurent)
 }
 
