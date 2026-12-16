@@ -1,22 +1,61 @@
 import type { PaginationProps } from '../../types'
+import style from './Pagination.module.css'
+import angleLeft from '../../assets/angle-left.svg';
+import angleRight from '../../assets/angle-right.svg'
 
 const Pagination = (props: PaginationProps) => {
 
+  if (props.total === 0) {
+    return null;
+  }
 
-  function showPages(): { start: number, end: number } {
+  function showableBoxes(): { start: number, end: number } {
+
     let showable = 3;
-    let totalPages = props.totalPages;
-    let maximumStart = Math.max(1,totalPages-showable+1);
-    let start = Math.max(1,Math.min(maximumStart,props.currentPage-1));
+
+    let totalPages = props.totalPages > 0 ? props.totalPages : 1;
+
+    let maximumStart = Math.max(1, totalPages - showable + 1);
+
+    let start = Math.max(1, Math.min(maximumStart, props.currentPage - 1));
+
     let end = Math.min(start + showable - 1, totalPages);
+
     if (totalPages < showable) return { start, end: totalPages };
-    return {start,end}
+
+    return { start, end }
+  }
+
+  const pages: number[] = [];
+
+  let boxCalculation = showableBoxes();
+
+  for (let i = boxCalculation.start; i <= boxCalculation.end; i++) {
+    pages.push(i);
   }
 
 
   return (
-    <div >
-
+    <div className={style.pagination_container}>
+      <div className={style.pagination}>
+        <button className={style.pagination_actions}>
+          <span className={style.img}>
+            <img src={angleLeft} alt="angle-left-chevron" />
+          </span>
+        </button>
+        {pages.map((page) => (
+          <button
+            key={page}
+            className={style.pagination_boxes}>
+            {page}
+          </button>
+        ))}
+        <button className={style.pagination_actions}>
+          <span className={style.img}>
+            <img src={angleRight} alt="angle-right-chevron" />
+          </span>
+        </button>
+      </div>
     </div>
   )
 }

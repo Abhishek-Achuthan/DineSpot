@@ -1,0 +1,47 @@
+* {
+    padding: 0;
+    margin:0;
+    box-sizing: border-box;
+}
+
+.pagination_container {
+    margin-top: 10px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination_actions {
+    border: 1px solid black;
+    border-radius: 20px;
+    background: black;
+    scale: 1.2;
+}
+
+.img img:hover {
+    scale: 1.2;
+}
+
+.img img{
+    height: 20px;
+    width: 24px;
+    cursor: pointer;
+}
+
+.pagination_boxes {
+    border: 1px solid black;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    background: transparent;
+    cursor: pointer;
+    transition: scale 0.5s ease;
+}
+
+.pagination_boxes:hover {
+    scale: 1.2;
+}
