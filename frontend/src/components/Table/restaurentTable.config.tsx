@@ -5,6 +5,7 @@ import editIcon from "../../assets/edit-icon.svg";
 import deleteIcon from '../../assets/delete.svg';
 import { type  Restaurant } from "../../types/restaurantType";
 
+
 export const restaurentColumns = ({ onEdit, onDelete }: RestaurantHandlers): TableColumn<Restaurant>[] => [
     {
         header: "Name",

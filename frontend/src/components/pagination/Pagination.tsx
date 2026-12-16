@@ -32,7 +32,7 @@ const Pagination = (props: PaginationProps) => {
     if (currentPage >= props.totalPages) {
       return;
     }
-    
+
     props.onPageChange(currentPage += 1);
   }
 
@@ -78,7 +78,9 @@ const Pagination = (props: PaginationProps) => {
         {pages.map((page) => (
           <button
             key={page}
-            className={style.pagination_boxes}>
+            onClick={() => props.onPageChange(page)}
+            className={style.pagination_boxes}
+            >
             {page}
           </button>
         ))}
