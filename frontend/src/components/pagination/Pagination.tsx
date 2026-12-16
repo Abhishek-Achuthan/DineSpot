@@ -26,6 +26,29 @@ const Pagination = (props: PaginationProps) => {
     return { start, end }
   }
 
+  const nextPage = () => {
+    let currentPage: number = props.currentPage;
+
+    if (currentPage >= props.totalPages) {
+      return;
+    }
+    
+    props.onPageChange(currentPage += 1);
+  }
+
+  const previousPage = () => {
+    let currentPage: number = props.currentPage;
+
+    if (currentPage <= 1) {
+      return;
+    }
+
+    if (currentPage >= props.totalPages) {
+      return;
+    }
+    props.onPageChange(currentPage -= 1);
+  }
+
   const pages: number[] = [];
 
   let boxCalculation = showableBoxes();
@@ -38,9 +61,18 @@ const Pagination = (props: PaginationProps) => {
   return (
     <div className={style.pagination_container}>
       <div className={style.pagination}>
-        <button className={style.pagination_actions}>
-          <span className={style.img}>
-            <img src={angleLeft} alt="angle-left-chevron" />
+        <button
+          className={style.pagination_actions}
+          onClick={nextPage}
+          disabled={props.currentPage === 1}
+        >
+          <span
+            className={style.img}
+          >
+            <img
+              src={angleLeft}
+              alt="angle-left-chevron"
+            />
           </span>
         </button>
         {pages.map((page) => (
@@ -50,9 +82,18 @@ const Pagination = (props: PaginationProps) => {
             {page}
           </button>
         ))}
-        <button className={style.pagination_actions}>
-          <span className={style.img}>
-            <img src={angleRight} alt="angle-right-chevron" />
+        <button
+          className={style.pagination_actions}
+          onClick={previousPage}
+          disabled={props.currentPage === props.totalPages}
+        >
+          <span
+            className={style.img}
+          >
+            <img
+              src={angleRight}
+              alt="angle-right-chevron"
+            />
           </span>
         </button>
       </div>

@@ -45,3 +45,8 @@
 .pagination_boxes:hover {
     scale: 1.2;
 }
+
+.pagination_actions:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
