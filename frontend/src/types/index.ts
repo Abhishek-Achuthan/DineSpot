@@ -29,3 +29,13 @@ export interface ModalProps {
     children:ReactNode;
     position?:ModalPosition
 }
+
+//pagaintion props
+
+export interface PaginationProps {
+    total:number;
+    currentPage:number;
+    limit:number;
+    totalPages:number;
+    onPageChange :(page:number) => void
+}
