@@ -8,7 +8,7 @@ import { type  Restaurant } from "../../types/restaurantType";
 export const restaurentColumns = ({ onEdit, onDelete }: RestaurantHandlers): TableColumn<Restaurant>[] => [
     {
         header: "Name",
-        cell: (restaurant) => restaurant.restaurant_name
+        cell: (restaurant) => restaurant.restaurantName
     },
     {
         header: "Address",

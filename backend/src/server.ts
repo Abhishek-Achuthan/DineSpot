@@ -2,9 +2,12 @@ import express, { type Response } from 'express';
 import restaurantRoute from './infrastructure/routes/RestaurantRoutes.js'
 import http from 'http';
 import { Routes } from './constants/routes.js';
+import cors from 'cors'
 
 const app = () => {
     const app = express();
+
+    app.use(cors())
 
     app.use(express.json());
 

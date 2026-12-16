@@ -16,7 +16,7 @@ export type TableProps<T> = {
 
 export type RestaurantHandlers = {
     onEdit: (restaurant: Restaurant) => void;
-    onDelete: (restaurant: Restaurant) => void;
+    onDelete: (restaurant:Restaurant) => void;
 };
 
 //Modal types

@@ -1,5 +1,5 @@
 export type Restaurant = {
-    restaurant_name :string;
+    restaurantName :string;
     address : string;
     contact : string;
     id:string;
