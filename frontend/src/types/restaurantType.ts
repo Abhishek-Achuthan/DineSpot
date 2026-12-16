@@ -5,5 +5,10 @@ export type Restaurant = {
     id:string;
     createdAt:string;
     updatedAt:string;
+}
 
+export type EditRestaurantProp = {
+    restaurant:Restaurant;
+    onClose:()=>void;
+    syncUpdate:(updateRestaurant:Restaurant)=>void;
 }

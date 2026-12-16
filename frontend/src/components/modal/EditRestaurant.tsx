@@ -1,22 +1,30 @@
 import { useState } from "react"
 import style from './AddRestaurantForm.module.css'
+import type { EditRestaurantProp } from "../../types/restaurantType";
+import { useUpdateHook } from "../../hooks/useUpdateHook";
 
-const EditRestaurantForm = () => {
+const EditRestaurantForm = ({ restaurant, onClose, syncUpdate }: EditRestaurantProp) => {
+    console.log(restaurant)
+
     const [formData, setFormData] = useState({
-        restaurant_name: '',
-        address: '',
-        contact: '',
+        restaurant_name: restaurant.restaurantName,
+        address: restaurant.address,
+        contact: restaurant.contact,
     });
 
+    const { updateRestaurant } = useUpdateHook()
 
-    const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
-        event.stopPropagation();
-        console.log(formData)
+    const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        const updatedRestaurantData = { ...restaurant, ...formData }
+        updateRestaurant({ id: restaurant.id, data: formData });
+        syncUpdate(updatedRestaurantData);
+        onClose();
     }
 
-    const handleChange = (event:React.ChangeEvent<HTMLInputElement>) => {
-        const {name,value} =  event.target;
-        setFormData(prev => ({...prev,[name]:value}));
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = event.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
     }
 
     return (
@@ -30,7 +38,7 @@ const EditRestaurantForm = () => {
                     value={formData.restaurant_name}
                     onChange={handleChange}
                     placeholder="Enter restaurant name"
-                    name="name"
+                    name="restaurant_name"
                 />
             </div>
             <div className={style.form_group}>

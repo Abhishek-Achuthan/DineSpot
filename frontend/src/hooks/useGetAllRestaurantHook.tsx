@@ -46,5 +46,11 @@ export function useGetAllRestaurantHook(input: PaginationInput) {
         setRestaurants(prev => prev.filter(restaurant => restaurant.id !== id))
     }
 
-    return { restaurants,removeRestaurant,paginationData, error };
+    function updateRestaurantInList(updateRestaurant:Restaurant) {
+        setRestaurants((prev) => 
+            prev.map((restaurant) =>
+                 restaurant.id === updateRestaurant.id ? updateRestaurant :restaurant));
+    }
+
+    return { restaurants,removeRestaurant,updateRestaurantInList,paginationData, error };
 }

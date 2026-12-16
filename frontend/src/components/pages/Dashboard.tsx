@@ -11,8 +11,9 @@ import EditRestaurantForm from "../modal/EditRestaurant";
 const Dashboard = () => {
    const [page,SetPage] = useState<number>(1);
    const { deleteRestaurant } = useDeleteHook();
-   const {restaurants,removeRestaurant,paginationData} = useGetAllRestaurantHook({page,limit:2});
-   const [isOpen,setIsOpen] = useState(true)
+   const {restaurants,removeRestaurant,paginationData,updateRestaurantInList} = useGetAllRestaurantHook({page,limit:2});
+   const [isOpen,setIsOpen] = useState(false);
+   const [selectedRestaurant,setSelectedRestaurant] = useState<Restaurant | null>(null);
 
    async function handleDelete(restaurant:Restaurant) {
        let deleteId = restaurant.id;
@@ -21,14 +22,17 @@ const Dashboard = () => {
    }
 
 
-   function handleUpdate() {
+   function handleUpdate(restaurant:Restaurant) {
+     setSelectedRestaurant(restaurant)
      setIsOpen(true);
    }
 
   return (
     <>
      <Table columns={restaurentColumns({onDelete:handleDelete,onEdit:handleUpdate})} data={restaurants} />
-     <Modal children={<EditRestaurantForm/>} isOpen={isOpen} onClose={() =>setIsOpen(false)}/>
+     <Modal isOpen={isOpen} onClose={() =>setIsOpen(false)}>{selectedRestaurant && 
+        <EditRestaurantForm restaurant={selectedRestaurant} onClose={()=>setIsOpen(false)} syncUpdate={updateRestaurantInList}/>}
+     </Modal>
      <Pagination currentPage={paginationData.page} limit={1} total={paginationData.total} totalPages={paginationData.totalPages} onPageChange={SetPage}/>
     </>
   )
