@@ -1,5 +1,4 @@
 import type { DeleteRestaurantProp } from '../../types/restaurantType';
-import { useGetAllRestaurantHook } from '../../hooks/useGetAllRestaurantHook';
 import { useDeleteHook } from '../../hooks/useDeleteHook';
 import style from './DeleteConfirmation.module.css';
 import deleteIcon from '/delete_icon.svg';
@@ -9,8 +8,10 @@ const DeleteConfirmation = (deletProps:DeleteRestaurantProp) => {
 
     const {deleteRestaurant} = useDeleteHook();
     
-    function handleDelete () {
-
+    async function handleDelete () {
+        await deleteRestaurant(deletProps.deleteId);
+        deletProps.removeRestaurant(deletProps.deleteId);
+        deletProps.onClose();
     }
 
     return (
@@ -29,7 +30,7 @@ const DeleteConfirmation = (deletProps:DeleteRestaurantProp) => {
                 </div>
                 <div className={style.modal_actions}>
                     <button className={style.cancel} onClick={deletProps.onClose}>Cancel</button>
-                    <button className={style.delete}>Delete</button>
+                    <button className={style.delete} onClick={handleDelete}> Delete</button>
                 </div>
             </div>
         </div>

@@ -12,9 +12,9 @@ const Dashboard = () => {
     const [page, SetPage] = useState<number>(1);
     const { restaurants, removeRestaurant, paginationData, updateRestaurantInList } = useGetAllRestaurantHook({ page, limit: 2 });
     const [editIsOpen, setEditIsOpen] = useState(false);
-    const [deleteIsOpen, setDeleteIsOpen] = useState(true);
+    const [deleteIsOpen, setDeleteIsOpen] = useState(false);
     const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
-    const [restaurantId, setRestaurantId] = useState<string | null>();
+    const [restaurantId, setRestaurantId] = useState<string | null>(null);
 
     async function handleDelete(restaurant: Restaurant) {
         let deleteId = restaurant.id;
@@ -52,7 +52,7 @@ const Dashboard = () => {
                     <DeleteConfirmation
                         onClose={() => setDeleteIsOpen(false)}
                         deleteId={restaurantId}
-                        removeRestaurant={() => removeRestaurant} />}
+                        removeRestaurant={() => removeRestaurant(restaurantId)} />}
             </Modal>
 
             <Pagination

@@ -15,6 +15,6 @@ export type EditRestaurantProp = {
 
 export type DeleteRestaurantProp = {
     deleteId:string;
-    removeRestaurant:()=>void
+    removeRestaurant:(id:string)=>void
     onClose:()=>void;
 }
