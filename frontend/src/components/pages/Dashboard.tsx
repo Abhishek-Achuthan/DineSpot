@@ -12,9 +12,11 @@ import AddRestaurantForm from '../modal/AddRestaurantForm'
 import search from '/search.svg'
 
 const Dashboard = () => {
-
+    
+    const paginationLimit = 5
     const [page, SetPage] = useState<number>(1);
-    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList } = useGetAllRestaurantHook({ page, limit: 5 });
+    const [query, setQuery] = useState<string>('');
+    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList } = useGetAllRestaurantHook({ page,limit:paginationLimit,query });
     const [modalValues, setModalValues] = useState({
         add: false,
         edit: false,
@@ -37,6 +39,10 @@ const Dashboard = () => {
         setModalValues((prev) => ({ ...prev, edit: true }))
     }
 
+    function searchRestaurant(e: React.ChangeEvent<HTMLInputElement>) {
+        setQuery(e.target.value);
+    }
+
     return (
         <>
             <div className={style.container}>
@@ -45,7 +51,11 @@ const Dashboard = () => {
                         <span className={style.search_icon}>
                             <img src={search} alt="search-icon" />
                         </span>
-                        <input type="text" placeholder='Search restaurants...'/>
+                        <input
+                            type="text"
+                            placeholder='Search restaurants...'
+                            onChange={searchRestaurant} value={query}
+                        />
                     </div>
                     <button className={style.add_button} onClick={() => setModalValues((prev) => ({ ...prev, add: true }))}>Add Restaurant</button>
                 </div>
