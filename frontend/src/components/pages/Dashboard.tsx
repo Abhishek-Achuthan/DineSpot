@@ -7,50 +7,65 @@ import Pagination from '../pagination/Pagination'
 import Modal from "../modal/Modal";
 import EditRestaurantForm from "../modal/EditRestaurant";
 import DeleteConfirmation from '../modal/DeleteConfirmation'
+import AddRestaurantForm from '../modal/AddRestaurantForm'
 
 const Dashboard = () => {
     const [page, SetPage] = useState<number>(1);
     const { restaurants, removeRestaurant, paginationData, updateRestaurantInList } = useGetAllRestaurantHook({ page, limit: 2 });
-    const [editIsOpen, setEditIsOpen] = useState(false);
-    const [deleteIsOpen, setDeleteIsOpen] = useState(false);
+    const [modalValues, setModalValues] = useState({
+        add: false,
+        edit: false,
+        delete: false,
+    });
+
     const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
     const [restaurantId, setRestaurantId] = useState<string | null>(null);
+
 
     async function handleDelete(restaurant: Restaurant) {
         let deleteId = restaurant.id;
         setRestaurantId(deleteId);
-        setDeleteIsOpen(true);
+        setModalValues((prev) => ({ ...prev, delete: true }))
     }
 
 
     function handleUpdate(restaurant: Restaurant) {
         setSelectedRestaurant(restaurant)
-        setEditIsOpen(true);
+        setModalValues((prev) => ({ ...prev, edit: true }))
     }
 
     return (
         <>
+            <button onClick={()=>setModalValues((prev)=> ({...prev,add:true}))}>Add Restaurant</button>
+
+            <Modal
+                isOpen={modalValues.add}
+                onClose={() => setModalValues((prev) => ({ ...prev, add: false }))}>
+                <AddRestaurantForm onClose={() => setModalValues((prev) => ({ ...prev, add: false }))} />
+            </Modal>
+
             <Table
                 columns={restaurentColumns({ onDelete: handleDelete, onEdit: handleUpdate })}
                 data={restaurants}
             />
-            <Modal isOpen={editIsOpen}
-                onClose={() => setEditIsOpen(false)}
+
+            <Modal isOpen={modalValues.edit}
+                onClose={() => setModalValues((prev) => ({ ...prev, edit: false }))}
             >
                 {selectedRestaurant &&
                     <EditRestaurantForm
                         restaurant={selectedRestaurant}
-                        onClose={() => setEditIsOpen(false)}
+                        onClose={() => setModalValues((prev) => ({ ...prev, edit: false }))}
                         syncUpdate={updateRestaurantInList} />}
             </Modal>
 
             <Modal
-                isOpen={deleteIsOpen}
-                onClose={() => setDeleteIsOpen(false)}
+                isOpen={modalValues.delete}
+                onClose={() => setModalValues((prev) => ({ ...prev, delete: false }))}
             >
                 {restaurantId &&
                     <DeleteConfirmation
-                        onClose={() => setDeleteIsOpen(false)}
+                        onClose={() => setModalValues((prev) => ({ ...prev, delete: false }))}
                         deleteId={restaurantId}
                         removeRestaurant={() => removeRestaurant(restaurantId)} />}
             </Modal>

@@ -1,22 +1,28 @@
 import { useState } from "react"
 import style from './AddRestaurantForm.module.css'
+import { useCreateHook } from "../../hooks/useCreateHook";
+import type { AddRestaurantProp } from "../../types/restaurantType";
 
+const AddRestaurantForm = (props:AddRestaurantProp) => {
 
-const AddRestaurantForm = () => {
-    const [formData,setFormData] = useState({
-        name:'',
-        address:'',
-        contact:''
-    })
+    const [formData, setFormData] = useState({
+        restaurant_name: '',
+        address: '',
+        contact: '',
+    });
 
-    const handleSubmit =(event:React.SubmitEvent<HTMLFormElement>)=> {
+    const { createRestaurant } = useCreateHook()
+
+    const handleSubmit = async(event: React.SubmitEvent<HTMLFormElement>) => {
+
         event.preventDefault();
-        console.log(formData);
+        await createRestaurant(formData);
+        props.onClose()
     }
 
-    const handleChange = (event:React.ChangeEvent<HTMLInputElement>) => {
-        const {name,value} =  event.target;
-        setFormData(prev => ({...prev,[name]:value}));
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = event.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
     }
 
     return (
@@ -27,10 +33,10 @@ const AddRestaurantForm = () => {
                 <input
                     id="restaurant-name"
                     type="text"
-                    value={formData.name}
+                    value={formData.restaurant_name}
                     onChange={handleChange}
                     placeholder="Enter restaurant name"
-                    name="name"
+                    name="restaurant_name"
                 />
             </div>
             <div className={style.form_group}>
@@ -56,7 +62,7 @@ const AddRestaurantForm = () => {
                 />
             </div>
             <div className={style.form_button}>
-              <button type="submit">Submit</button>
+                <button type="submit">Submit</button>
             </div>
         </form>
     )

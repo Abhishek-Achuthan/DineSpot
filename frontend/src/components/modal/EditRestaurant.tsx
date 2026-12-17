@@ -4,7 +4,6 @@ import type { EditRestaurantProp } from "../../types/restaurantType";
 import { useUpdateHook } from "../../hooks/useUpdateHook";
 
 const EditRestaurantForm = ({ restaurant, onClose, syncUpdate }: EditRestaurantProp) => {
-    console.log(restaurant)
 
     const [formData, setFormData] = useState({
         restaurant_name: restaurant.restaurantName,
@@ -16,7 +15,7 @@ const EditRestaurantForm = ({ restaurant, onClose, syncUpdate }: EditRestaurantP
 
     const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
-        
+
         const updatedRestaurantData =
         {
             ...restaurant,
