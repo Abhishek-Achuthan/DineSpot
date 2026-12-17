@@ -12,3 +12,9 @@ export type EditRestaurantProp = {
     onClose:()=>void;
     syncUpdate:(updateRestaurant:Restaurant)=>void;
 }
+
+export type DeleteRestaurantProp = {
+    deleteId:string;
+    removeRestaurant:()=>void
+    onClose:()=>void;
+}

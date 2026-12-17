@@ -16,7 +16,15 @@ const EditRestaurantForm = ({ restaurant, onClose, syncUpdate }: EditRestaurantP
 
     const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
-        const updatedRestaurantData = { ...restaurant, ...formData }
+        
+        const updatedRestaurantData =
+        {
+            ...restaurant,
+            restaurantName: formData.restaurant_name,
+            address: formData.address,
+            contact: formData.contact
+        };
+
         updateRestaurant({ id: restaurant.id, data: formData });
         syncUpdate(updatedRestaurantData);
         onClose();

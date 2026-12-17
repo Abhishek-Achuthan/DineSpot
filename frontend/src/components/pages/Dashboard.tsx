@@ -1,41 +1,67 @@
 import Table from '../Table/Table'
 import { restaurentColumns } from '../Table/restaurentTable.config'
-import { useDeleteHook } from '../../hooks/useDeleteHook'
 import { useGetAllRestaurantHook } from '../../hooks/useGetAllRestaurantHook'
 import type { Restaurant } from '../../types/restaurantType'
 import { useState } from 'react'
 import Pagination from '../pagination/Pagination'
 import Modal from "../modal/Modal";
 import EditRestaurantForm from "../modal/EditRestaurant";
+import DeleteConfirmation from '../modal/DeleteConfirmation'
 
 const Dashboard = () => {
-   const [page,SetPage] = useState<number>(1);
-   const { deleteRestaurant } = useDeleteHook();
-   const {restaurants,removeRestaurant,paginationData,updateRestaurantInList} = useGetAllRestaurantHook({page,limit:2});
-   const [isOpen,setIsOpen] = useState(false);
-   const [selectedRestaurant,setSelectedRestaurant] = useState<Restaurant | null>(null);
+    const [page, SetPage] = useState<number>(1);
+    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList } = useGetAllRestaurantHook({ page, limit: 2 });
+    const [editIsOpen, setEditIsOpen] = useState(false);
+    const [deleteIsOpen, setDeleteIsOpen] = useState(true);
+    const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
+    const [restaurantId, setRestaurantId] = useState<string | null>();
 
-   async function handleDelete(restaurant:Restaurant) {
-       let deleteId = restaurant.id;
-       await deleteRestaurant(deleteId);
-       removeRestaurant(deleteId)
-   }
+    async function handleDelete(restaurant: Restaurant) {
+        let deleteId = restaurant.id;
+        setRestaurantId(deleteId);
+        setDeleteIsOpen(true);
+    }
 
 
-   function handleUpdate(restaurant:Restaurant) {
-     setSelectedRestaurant(restaurant)
-     setIsOpen(true);
-   }
+    function handleUpdate(restaurant: Restaurant) {
+        setSelectedRestaurant(restaurant)
+        setEditIsOpen(true);
+    }
 
-  return (
-    <>
-     <Table columns={restaurentColumns({onDelete:handleDelete,onEdit:handleUpdate})} data={restaurants} />
-     <Modal isOpen={isOpen} onClose={() =>setIsOpen(false)}>{selectedRestaurant && 
-        <EditRestaurantForm restaurant={selectedRestaurant} onClose={()=>setIsOpen(false)} syncUpdate={updateRestaurantInList}/>}
-     </Modal>
-     <Pagination currentPage={paginationData.page} limit={1} total={paginationData.total} totalPages={paginationData.totalPages} onPageChange={SetPage}/>
-    </>
-  )
+    return (
+        <>
+            <Table
+                columns={restaurentColumns({ onDelete: handleDelete, onEdit: handleUpdate })}
+                data={restaurants}
+            />
+            <Modal isOpen={editIsOpen}
+                onClose={() => setEditIsOpen(false)}
+            >
+                {selectedRestaurant &&
+                    <EditRestaurantForm
+                        restaurant={selectedRestaurant}
+                        onClose={() => setEditIsOpen(false)}
+                        syncUpdate={updateRestaurantInList} />}
+            </Modal>
+
+            <Modal
+                isOpen={deleteIsOpen}
+                onClose={() => setDeleteIsOpen(false)}
+            >
+                {restaurantId &&
+                    <DeleteConfirmation
+                        onClose={() => setDeleteIsOpen(false)}
+                        deleteId={restaurantId}
+                        removeRestaurant={() => removeRestaurant} />}
+            </Modal>
+
+            <Pagination
+                currentPage={paginationData.page}
+                limit={1} total={paginationData.total}
+                totalPages={paginationData.totalPages}
+                onPageChange={SetPage} />
+        </>
+    )
 }
 
 export default Dashboard
