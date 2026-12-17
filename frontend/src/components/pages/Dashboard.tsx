@@ -10,13 +10,16 @@ import EditRestaurantForm from "../modal/EditRestaurant";
 import DeleteConfirmation from '../modal/DeleteConfirmation'
 import AddRestaurantForm from '../modal/AddRestaurantForm'
 import search from '/search.svg'
+import useDebounceHook from '../../hooks/useDebounceHook'
 
 const Dashboard = () => {
-    
+
     const paginationLimit = 5
     const [page, SetPage] = useState<number>(1);
     const [query, setQuery] = useState<string>('');
-    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList } = useGetAllRestaurantHook({ page,limit:paginationLimit,query });
+    const [searchInput, setSearchInput] = useState<string>('');
+    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList } = useGetAllRestaurantHook({ page, limit: paginationLimit, query });
+    const debouncedSearch = useDebounceHook(500);
     const [modalValues, setModalValues] = useState({
         add: false,
         edit: false,
@@ -39,9 +42,10 @@ const Dashboard = () => {
         setModalValues((prev) => ({ ...prev, edit: true }))
     }
 
-    function searchRestaurant(e: React.ChangeEvent<HTMLInputElement>) {
-        setQuery(e.target.value);
+    function searchRestaurant(value: string) {
+        setQuery(value);
     }
+
 
     return (
         <>
@@ -54,10 +58,19 @@ const Dashboard = () => {
                         <input
                             type="text"
                             placeholder='Search restaurants...'
-                            onChange={searchRestaurant} value={query}
+                            onChange={(e) => {
+                                setSearchInput(e.target.value)
+                                debouncedSearch(searchRestaurant, e.target.value)
+                            }}
+                            value={searchInput}
                         />
                     </div>
-                    <button className={style.add_button} onClick={() => setModalValues((prev) => ({ ...prev, add: true }))}>Add Restaurant</button>
+                    <button
+                        className={style.add_button}
+                        onClick={() => setModalValues((prev) => ({ ...prev, add: true }))}
+                    >
+                        Add Restaurant
+                    </button>
                 </div>
                 <div className={style.table_container}>
                     <Table
@@ -74,7 +87,8 @@ const Dashboard = () => {
             </Modal>
 
 
-            <Modal isOpen={modalValues.edit}
+            <Modal
+                isOpen={modalValues.edit}
                 onClose={() => setModalValues((prev) => ({ ...prev, edit: false }))}
             >
                 {selectedRestaurant &&
