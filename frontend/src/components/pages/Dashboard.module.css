@@ -1,0 +1,43 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.add_button {
+    padding:10px;
+    border : 1px solid rgb(255, 222, 255);
+    background-color: rgb(179, 250, 72);
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.toolbar {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding-right: 10%;
+    display: flex;
+    justify-content: end;
+    gap: 10px;
+}
+
+.search_container {
+    display: flex;
+    align-items: center;
+    border: 1px solid black;
+    border-radius: 1rem;
+}
+
+.search_container input {
+    outline: none;
+    border: none ;
+    margin-left: 0.1rem;
+}
+
+
+.search_icon img {
+    width: 20px;
+    height: 20px;
+    margin-left: 0.5rem;
+}

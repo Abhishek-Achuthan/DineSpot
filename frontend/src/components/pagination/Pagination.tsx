@@ -33,7 +33,7 @@ const Pagination = (props: PaginationProps) => {
       return;
     }
 
-    props.onPageChange(currentPage += 1);
+    props.onPageChange(currentPage + 1);
   }
 
   const previousPage = () => {
@@ -43,10 +43,7 @@ const Pagination = (props: PaginationProps) => {
       return;
     }
 
-    if (currentPage >= props.totalPages) {
-      return;
-    }
-    props.onPageChange(currentPage -= 1);
+    props.onPageChange(currentPage - 1);
   }
 
   const pages: number[] = [];
@@ -63,7 +60,7 @@ const Pagination = (props: PaginationProps) => {
       <div className={style.pagination}>
         <button
           className={style.pagination_actions}
-          onClick={nextPage}
+          onClick={previousPage}
           disabled={props.currentPage === 1}
         >
           <span
@@ -79,14 +76,16 @@ const Pagination = (props: PaginationProps) => {
           <button
             key={page}
             onClick={() => props.onPageChange(page)}
-            className={style.pagination_boxes}
-            >
+            className={
+              `${style.pagination_boxes} ${props.currentPage === page ? style.active:''}`
+            }
+          >
             {page}
           </button>
         ))}
         <button
           className={style.pagination_actions}
-          onClick={previousPage}
+          onClick={nextPage}
           disabled={props.currentPage === props.totalPages}
         >
           <span

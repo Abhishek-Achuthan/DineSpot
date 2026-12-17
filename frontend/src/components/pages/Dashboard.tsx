@@ -3,15 +3,18 @@ import { restaurentColumns } from '../Table/restaurentTable.config'
 import { useGetAllRestaurantHook } from '../../hooks/useGetAllRestaurantHook'
 import type { Restaurant } from '../../types/restaurantType'
 import { useState } from 'react'
-import Pagination from '../pagination/Pagination'
+import style from './Dashboard.module.css';
+import Pagination from '../pagination/Pagination';
 import Modal from "../modal/Modal";
 import EditRestaurantForm from "../modal/EditRestaurant";
 import DeleteConfirmation from '../modal/DeleteConfirmation'
 import AddRestaurantForm from '../modal/AddRestaurantForm'
+import search from '/search.svg'
 
 const Dashboard = () => {
+
     const [page, SetPage] = useState<number>(1);
-    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList } = useGetAllRestaurantHook({ page, limit: 2 });
+    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList } = useGetAllRestaurantHook({ page, limit: 5 });
     const [modalValues, setModalValues] = useState({
         add: false,
         edit: false,
@@ -36,7 +39,23 @@ const Dashboard = () => {
 
     return (
         <>
-            <button onClick={()=>setModalValues((prev)=> ({...prev,add:true}))}>Add Restaurant</button>
+            <div className={style.container}>
+                <div className={style.toolbar}>
+                    <div className={style.search_container}>
+                        <span className={style.search_icon}>
+                            <img src={search} alt="search-icon" />
+                        </span>
+                        <input type="text" placeholder='Search restaurants...'/>
+                    </div>
+                    <button className={style.add_button} onClick={() => setModalValues((prev) => ({ ...prev, add: true }))}>Add Restaurant</button>
+                </div>
+                <div className={style.table_container}>
+                    <Table
+                        columns={restaurentColumns({ onDelete: handleDelete, onEdit: handleUpdate })}
+                        data={restaurants}
+                    />
+                </div>
+            </div>
 
             <Modal
                 isOpen={modalValues.add}
@@ -44,10 +63,6 @@ const Dashboard = () => {
                 <AddRestaurantForm onClose={() => setModalValues((prev) => ({ ...prev, add: false }))} />
             </Modal>
 
-            <Table
-                columns={restaurentColumns({ onDelete: handleDelete, onEdit: handleUpdate })}
-                data={restaurants}
-            />
 
             <Modal isOpen={modalValues.edit}
                 onClose={() => setModalValues((prev) => ({ ...prev, edit: false }))}

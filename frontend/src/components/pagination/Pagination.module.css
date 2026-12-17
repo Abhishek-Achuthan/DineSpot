@@ -38,7 +38,16 @@
     height: 35px;
     background: transparent;
     cursor: pointer;
-    transition: scale 0.5s ease;
+    transition: transform 0.3s ease;
+}
+
+.active {
+    background-color: black;
+    color: white;
+}
+
+.pagination_boxes:hover {
+    transform: scale(1.1);
 }
 
 
