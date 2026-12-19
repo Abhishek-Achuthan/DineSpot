@@ -2,6 +2,7 @@ import { useState } from "react"
 import style from './AddRestaurantForm.module.css'
 import type { EditRestaurantProp } from "../../types/restaurantType";
 import { useUpdateHook } from "../../hooks/useUpdateHook";
+import { restaurantSchema } from "../../validators/restaurantSchema";
 
 const EditRestaurantForm = ({ restaurant, onClose, syncUpdate }: EditRestaurantProp) => {
 
@@ -11,13 +12,25 @@ const EditRestaurantForm = ({ restaurant, onClose, syncUpdate }: EditRestaurantP
         contact: restaurant.contact,
     });
 
+    const [errors, setErrors] = useState<Record<string, string>>({});
+
     const { updateRestaurant } = useUpdateHook()
 
     const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
 
-        const updatedRestaurantData =
-        {
+        const result = restaurantSchema.safeParse(formData);
+        if (!result.success) {
+            const fieldErrors: Record<string, string> = {};
+            for (const issue of result.error.issues) {
+                fieldErrors[issue.path[0] as string] = issue.message;
+            }
+            setErrors(fieldErrors);
+            return;
+        }
+
+        setErrors({});
+        const updatedRestaurantData = {
             ...restaurant,
             restaurantName: formData.restaurant_name,
             address: formData.address,
@@ -47,6 +60,7 @@ const EditRestaurantForm = ({ restaurant, onClose, syncUpdate }: EditRestaurantP
                     placeholder="Enter restaurant name"
                     name="restaurant_name"
                 />
+                {errors.restaurant_name && <span className={style.error}>{errors.restaurant_name}</span>}
             </div>
             <div className={style.form_group}>
                 <label htmlFor="restaurant-address">Address</label>
@@ -58,6 +72,7 @@ const EditRestaurantForm = ({ restaurant, onClose, syncUpdate }: EditRestaurantP
                     placeholder="Enter restaurant address"
                     name="address"
                 />
+                {errors.address && <span className={style.error}>{errors.address}</span>}
             </div>
             <div className={style.form_group}>
                 <label htmlFor="restaurant-contact">Contact</label>
@@ -69,6 +84,7 @@ const EditRestaurantForm = ({ restaurant, onClose, syncUpdate }: EditRestaurantP
                     placeholder="Enter contact number"
                     name="contact"
                 />
+                {errors.contact && <span className={style.error}>{errors.contact}</span>}
             </div>
             <div className={style.form_button}>
                 <button type="submit">Submit</button>

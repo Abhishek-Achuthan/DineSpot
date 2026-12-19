@@ -59,3 +59,9 @@
     transform: scale(1.08);
     box-shadow: 0 4px 12px rgba(184, 230, 67, 0.3);
 }
+
+.error {
+    color: red;
+    font-size: small;
+    font-family: monospace;
+}
