@@ -7,6 +7,7 @@ import type { Restaurant } from "../types/restaurantType.ts";
 export function useGetAllRestaurantHook(input: PaginationInput) {
     const { page, limit, query } = input;
     const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
+    const [refreshKey,setRefreshKey] = useState(0);
     const [paginationData, setPaginationData] = useState({
         page,
         totalPages: 0,
@@ -40,7 +41,7 @@ export function useGetAllRestaurantHook(input: PaginationInput) {
             }
         }
         fetchRestaurants();
-    }, [page, limit, query]);
+    }, [page, limit, query,refreshKey]);
 
     function removeRestaurant(id:string) {
         setRestaurants(prev => prev.filter(restaurant => restaurant.id !== id))
@@ -52,9 +53,9 @@ export function useGetAllRestaurantHook(input: PaginationInput) {
                  restaurant.id === updateRestaurant.id ? updateRestaurant :restaurant));
     }
 
-    function addRestaurant(restaurant:Restaurant) {
-        setRestaurants((prev) => [...prev,restaurant])
+    function refreshRestaurant() {
+        setRefreshKey(prev => prev+1);
     }
 
-    return { restaurants,removeRestaurant,updateRestaurantInList,paginationData, error,addRestaurant};
+    return { restaurants,removeRestaurant,updateRestaurantInList,paginationData, error,refreshRestaurant};
 }

@@ -21,7 +21,7 @@ const Dashboard = () => {
     const [searchInput, setSearchInput] = useState<string>('');
     const [restaurantId, setRestaurantId] = useState<string | null>(null);
     const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
-    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList, addRestaurant } =
+    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList, refreshRestaurant } =
         useGetAllRestaurantHook({ page, limit: paginationLimit, query });
     const [modalValues, setModalValues] = useState({
         add: false,
@@ -83,7 +83,7 @@ const Dashboard = () => {
             <Modal
                 isOpen={modalValues.add}
                 onClose={() => setModalValues((prev) => ({ ...prev, add: false }))}>
-                <AddRestaurantForm onClose={() => setModalValues((prev) => ({ ...prev, add: false }))} onAdd={addRestaurant}/>
+                <AddRestaurantForm onClose={() => setModalValues((prev) => ({ ...prev, add: false }))} onAdd={refreshRestaurant}/>
             </Modal>
 
 

@@ -19,7 +19,7 @@ const AddRestaurantForm = (props:AddRestaurantProp) => {
         let response = await createRestaurant(formData);
         if(!response) return;
         if(response.data) {
-            props.onAdd(response.data);
+            props.onAdd();
             props.onClose();
         }
     }

@@ -21,5 +21,5 @@ export type DeleteRestaurantProp = {
 
 export type AddRestaurantProp = {
     onClose:()=>void;
-    onAdd:(restaurant:Restaurant)=>void;
+    onAdd:()=>void;
 }
