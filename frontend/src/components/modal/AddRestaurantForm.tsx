@@ -5,7 +5,7 @@ import type { AddRestaurantProp } from "../../types/restaurantType";
 
 const AddRestaurantForm = (props:AddRestaurantProp) => {
 
-    const [formData, setFormData] = useState({
+    const [formData, setFormData] = useState({ 
         restaurant_name: '',
         address: '',
         contact: '',
@@ -16,8 +16,12 @@ const AddRestaurantForm = (props:AddRestaurantProp) => {
     const handleSubmit = async(event: React.SubmitEvent<HTMLFormElement>) => {
 
         event.preventDefault();
-        await createRestaurant(formData);
-        props.onClose()
+        let response = await createRestaurant(formData);
+        if(!response) return;
+        if(response.data) {
+            props.onAdd(response.data);
+            props.onClose();
+        }
     }
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {

@@ -16,18 +16,18 @@ const Dashboard = () => {
 
     const paginationLimit = 5
     const [page, SetPage] = useState<number>(1);
+    const debouncedSearch = useDebounceHook(500);
     const [query, setQuery] = useState<string>('');
     const [searchInput, setSearchInput] = useState<string>('');
-    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList } = useGetAllRestaurantHook({ page, limit: paginationLimit, query });
-    const debouncedSearch = useDebounceHook(500);
+    const [restaurantId, setRestaurantId] = useState<string | null>(null);
+    const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
+    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList, addRestaurant } =
+        useGetAllRestaurantHook({ page, limit: paginationLimit, query });
     const [modalValues, setModalValues] = useState({
         add: false,
         edit: false,
         delete: false,
     });
-
-    const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
-    const [restaurantId, setRestaurantId] = useState<string | null>(null);
 
 
     async function handleDelete(restaurant: Restaurant) {
@@ -83,7 +83,7 @@ const Dashboard = () => {
             <Modal
                 isOpen={modalValues.add}
                 onClose={() => setModalValues((prev) => ({ ...prev, add: false }))}>
-                <AddRestaurantForm onClose={() => setModalValues((prev) => ({ ...prev, add: false }))} />
+                <AddRestaurantForm onClose={() => setModalValues((prev) => ({ ...prev, add: false }))} onAdd={addRestaurant}/>
             </Modal>
 
 
