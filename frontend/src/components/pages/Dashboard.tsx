@@ -11,6 +11,7 @@ import DeleteConfirmation from '../modal/DeleteConfirmation'
 import AddRestaurantForm from '../modal/AddRestaurantForm'
 import search from '/search.svg'
 import useDebounceHook from '../../hooks/useDebounceHook'
+import EmptyState from '../EmptyState/EmptyState'
 
 const Dashboard = () => {
 
@@ -21,7 +22,7 @@ const Dashboard = () => {
     const [searchInput, setSearchInput] = useState<string>('');
     const [restaurantId, setRestaurantId] = useState<string | null>(null);
     const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
-    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList, refreshRestaurant } =
+    const { restaurants, removeRestaurant, paginationData, updateRestaurantInList, refreshRestaurant, loading } =
         useGetAllRestaurantHook({ page, limit: paginationLimit, query });
     const [modalValues, setModalValues] = useState({
         add: false,
@@ -46,9 +47,8 @@ const Dashboard = () => {
         setQuery(value);
     }
 
-
     return (
-        <>
+        <div className={style.dashboard_container}>
             <div className={style.container}>
                 <div className={style.toolbar}>
                     <div className={style.search_container}>
@@ -73,10 +73,14 @@ const Dashboard = () => {
                     </button>
                 </div>
                 <div className={style.table_container}>
-                    <Table
-                        columns={restaurentColumns({ onDelete: handleDelete, onEdit: handleUpdate })}
-                        data={restaurants}
-                    />
+                    {loading ? null : restaurants.length > 0 ? (
+                        <Table
+                            columns={restaurentColumns({ onDelete: handleDelete, onEdit: handleUpdate })}
+                            data={restaurants}
+                        />
+                    ) : (
+                        <EmptyState />
+                    )}
                 </div>
             </div>
 
@@ -114,7 +118,7 @@ const Dashboard = () => {
                 limit={1} total={paginationData.total}
                 totalPages={paginationData.totalPages}
                 onPageChange={SetPage} />
-        </>
+        </div>
     )
 }
 

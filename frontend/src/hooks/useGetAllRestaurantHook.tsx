@@ -8,6 +8,7 @@ export function useGetAllRestaurantHook(input: PaginationInput) {
     const { page, limit, query } = input;
     const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
     const [refreshKey,setRefreshKey] = useState(0);
+    const [loading, setLoading] = useState(true);
     const [paginationData, setPaginationData] = useState({
         page,
         totalPages: 0,
@@ -19,6 +20,7 @@ export function useGetAllRestaurantHook(input: PaginationInput) {
     useEffect(() => {
         const fetchRestaurants = async () => {
             try {
+                setLoading(true);
                 setError('')
                 const response = await RestaurantService.getAllRestaurant(input);
                 if(response.data) {
@@ -38,6 +40,8 @@ export function useGetAllRestaurantHook(input: PaginationInput) {
                 }else if(error instanceof Error) {
                     setError(error.message)
                 }
+            } finally {
+                setLoading(false);
             }
         }
         fetchRestaurants();
@@ -57,5 +61,5 @@ export function useGetAllRestaurantHook(input: PaginationInput) {
         setRefreshKey(prev => prev+1);
     }
 
-    return { restaurants,removeRestaurant,updateRestaurantInList,paginationData, error,refreshRestaurant};
+    return { restaurants,removeRestaurant,updateRestaurantInList,paginationData, error,refreshRestaurant, loading};
 }
