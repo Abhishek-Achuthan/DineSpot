@@ -18,11 +18,11 @@ export const contactSchema = z
         is_primary: z.boolean().optional(),
     })
     .superRefine((val, ctx) => {
-        if (val.contact_type === 'phone' && !/^\d{7,15}$/.test(val.contact_value)) {
+        if (val.contact_type === 'phone' && !/^\d{10}$/.test(val.contact_value)) {
             ctx.addIssue({
                 code: 'custom',
                 path: ['contact_value'],
-                message: 'Phone number must be 7–15 digits',
+                message: 'Phone number must be 10 digits',
             });
         }
         if (val.contact_type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.contact_value)) {
