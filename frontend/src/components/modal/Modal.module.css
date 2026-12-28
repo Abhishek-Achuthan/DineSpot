@@ -19,11 +19,13 @@
 
 .modal {
     position: relative;
-    width: 400px;
+    width: 540px;
     max-width: calc(100% - 32px);
-    max-height: 80vh;
+    max-height: 90vh;
     min-height: 200px;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #444 transparent;
     background-color: black;
     color: white;
     border-radius: 12px;

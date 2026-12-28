@@ -1,13 +1,15 @@
+import type { AddressInput, ContactInput } from '../../types/RestaurantTypes.js';
+
 export interface CreateRestaurantDTO {
     restaurant_name: string;
-    address: string;
-    contact: string;
+    address: AddressInput;
+    contacts: ContactInput[];
 }
 
 export interface UpdateRestaurantDTO {
-    restaurant_name? : string,
-    address?:string,
-    contact?:string
+    restaurant_name?: string | undefined;
+    address?: Partial<AddressInput> | undefined;
+    contacts?: ContactInput[] | undefined;
 }
 
 export interface GetAllRestaurantDTO {
@@ -15,7 +17,3 @@ export interface GetAllRestaurantDTO {
     limit: number;
     query?: string | undefined;
 }
-
-
-
-

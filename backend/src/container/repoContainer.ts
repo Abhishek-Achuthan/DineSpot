@@ -1,4 +1,4 @@
-import RestaurantModel from "../infrastructure/models/RestaurantModel.js";
+import { RestaurantModel } from '../infrastructure/models/index.js';
 import { RestaurantRepository } from "../infrastructure/repositories/RestaurantRepository.js";
 
 const restaurantRepository = new RestaurantRepository(RestaurantModel)

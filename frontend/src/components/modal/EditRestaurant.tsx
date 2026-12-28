@@ -1,96 +1,118 @@
-import { useState } from "react"
-import style from './AddRestaurantForm.module.css'
+import { useState } from "react";
+import style from "./AddRestaurantForm.module.css";
 import type { EditRestaurantProp } from "../../types/restaurantType";
+import type { AddressInput, ContactInput, RestaurantInput } from "../../types/apiTypes";
 import { useUpdateHook } from "../../hooks/useUpdateHook";
 import { restaurantSchema } from "../../validators/restaurantSchema";
+import RestaurantFormFields, { extractRestaurantFormErrors } from "./RestaurantFormFields";
 
 const EditRestaurantForm = ({ restaurant, onClose, syncUpdate }: EditRestaurantProp) => {
-
-    const [formData, setFormData] = useState({
+    const [formData, setFormData] = useState<RestaurantInput>({
         restaurant_name: restaurant.restaurantName,
-        address: restaurant.address,
-        contact: restaurant.contact,
+        address: {
+            street: restaurant.address?.street ?? "",
+            city: restaurant.address?.city ?? "",
+            state: restaurant.address?.state ?? "",
+            postal_code: restaurant.address?.postalCode ?? "",
+            country: restaurant.address?.country ?? "",
+        },
+        contacts:
+            restaurant.contacts && restaurant.contacts.length > 0
+                ? restaurant.contacts.map((c) => ({
+                      contact_type: c.contactType,
+                      contact_value: c.contactValue,
+                      is_primary: c.isPrimary,
+                  }))
+                : [{ contact_type: "phone", contact_value: "", is_primary: true }],
     });
 
     const [errors, setErrors] = useState<Record<string, string>>({});
-
-    const { updateRestaurant } = useUpdateHook()
+    const { updateRestaurant, error: apiError, loading } = useUpdateHook();
 
     const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
 
         const result = restaurantSchema.safeParse(formData);
         if (!result.success) {
-            const fieldErrors: Record<string, string> = {};
-            for (const issue of result.error.issues) {
-                fieldErrors[issue.path[0] as string] = issue.message;
-            }
-            setErrors(fieldErrors);
+            setErrors(extractRestaurantFormErrors(result.error.issues));
             return;
         }
 
         setErrors({});
-        const updatedRestaurantData = {
+        const response = await updateRestaurant({ id: restaurant.id, data: formData });
+        if (!response) return;
+
+        const updatedRestaurantData = response.data ?? {
             ...restaurant,
             restaurantName: formData.restaurant_name,
-            address: formData.address,
-            contact: formData.contact
+            address: {
+                id: restaurant.address?.id ?? "",
+                street: formData.address.street,
+                city: formData.address.city,
+                state: formData.address.state,
+                postalCode: formData.address.postal_code,
+                country: formData.address.country,
+            },
+            contacts: formData.contacts.map((c, idx) => ({
+                id: restaurant.contacts[idx]?.id ?? String(idx),
+                contactType: c.contact_type,
+                contactValue: c.contact_value,
+                isPrimary: Boolean(c.is_primary),
+            })),
         };
 
-        updateRestaurant({ id: restaurant.id, data: formData });
         syncUpdate(updatedRestaurantData);
         onClose();
-    }
+    };
 
-    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = event.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
-    }
+    const handleChangeAddress = (field: keyof AddressInput, value: string) => {
+        setFormData((prev) => ({
+            ...prev,
+            address: { ...prev.address, [field]: value },
+        }));
+    };
+
+    const handleChangeContact = (index: number, field: keyof ContactInput, value: string | boolean) => {
+        setFormData((prev) => ({
+            ...prev,
+            contacts: prev.contacts.map((c, i) => (i === index ? { ...c, [field]: value } : c)),
+        }));
+    };
+
+    const handleAddContact = () => {
+        setFormData((prev) => ({
+            ...prev,
+            contacts: [...prev.contacts, { contact_type: "phone", contact_value: "", is_primary: false }],
+        }));
+    };
+
+    const handleRemoveContact = (index: number) => {
+        setFormData((prev) => ({
+            ...prev,
+            contacts: prev.contacts.filter((_, i) => i !== index),
+        }));
+    };
 
     return (
-        <form onSubmit={handleSubmit} className={style.form}>
-            <div className={style.form_group}>
-                <h1>Edit Restaurant</h1>
-                <label htmlFor="restaurant-name">Name</label>
-                <input
-                    id="restaurant-name"
-                    type="text"
-                    value={formData.restaurant_name}
-                    onChange={handleChange}
-                    placeholder="Enter restaurant name"
-                    name="restaurant_name"
-                />
-                {errors.restaurant_name && <span className={style.error}>{errors.restaurant_name}</span>}
-            </div>
-            <div className={style.form_group}>
-                <label htmlFor="restaurant-address">Address</label>
-                <input
-                    id="restaurant-address"
-                    type="text"
-                    value={formData.address}
-                    onChange={handleChange}
-                    placeholder="Enter restaurant address"
-                    name="address"
-                />
-                {errors.address && <span className={style.error}>{errors.address}</span>}
-            </div>
-            <div className={style.form_group}>
-                <label htmlFor="restaurant-contact">Contact</label>
-                <input
-                    id="restaurant-contact"
-                    type="tel"
-                    value={formData.contact}
-                    onChange={handleChange}
-                    placeholder="Enter contact number"
-                    name="contact"
-                />
-                {errors.contact && <span className={style.error}>{errors.contact}</span>}
-            </div>
+        <form onSubmit={handleSubmit} noValidate className={style.form}>
+            <RestaurantFormFields
+                title="Edit Restaurant"
+                formData={formData}
+                errors={errors}
+                onChangeName={(value) => setFormData((prev) => ({ ...prev, restaurant_name: value }))}
+                onChangeAddress={handleChangeAddress}
+                onChangeContact={handleChangeContact}
+                onAddContact={handleAddContact}
+                onRemoveContact={handleRemoveContact}
+            />
+            {apiError && <span className={style.error}>{apiError}</span>}
             <div className={style.form_button}>
-                <button type="submit">Submit</button>
+                <button type="submit" disabled={loading}>
+                    {loading ? "Submitting..." : "Submit"}
+                </button>
             </div>
         </form>
-    )
-}
+    );
+};
 
-export default EditRestaurantForm
+export default EditRestaurantForm;

@@ -1,25 +1,42 @@
-import { DataTypes, Model } from 'sequelize'
-import type { InferAttributes, InferCreationAttributes, CreationOptional, CreationAttributes } from 'sequelize';
+import { DataTypes, Model } from 'sequelize';
+import type {
+    InferAttributes,
+    InferCreationAttributes,
+    CreationOptional,
+    CreationAttributes,
+    NonAttribute,
+} from 'sequelize';
 import { sequelize } from '../../config/database.js';
+import type AddressModel from './AddressModel.js';
+import type RestaurantContactModel from './RestaurantContactModel.js';
 
-class RestaurantModel extends Model<InferAttributes<RestaurantModel>, InferCreationAttributes<RestaurantModel>> {
+class RestaurantModel extends Model<
+    InferAttributes<RestaurantModel>,
+    InferCreationAttributes<RestaurantModel>
+> {
     declare id: CreationOptional<number>;
     declare restaurant_name: string;
-    declare address: string;
-    declare contact: string;
-    declare createdAt: CreationOptional<Date>
-    declare updatedAt: CreationOptional<Date>
+    declare createdAt: CreationOptional<Date>;
+    declare updatedAt: CreationOptional<Date>;
+
+    declare address?: NonAttribute<AddressModel | null>;
+    declare contacts?: NonAttribute<RestaurantContactModel[]>;
 }
 
+RestaurantModel.init(
+    {
+        id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
+        restaurant_name: { type: DataTypes.STRING, allowNull: false },
+        createdAt: { type: DataTypes.DATE, field: 'created_at' },
+        updatedAt: { type: DataTypes.DATE, field: 'updated_at' },
+    },
+    {
+        tableName: 'restaurants',
+        sequelize,
+        timestamps: true,
+        underscored: true,
+    }
+);
 
-RestaurantModel.init({
-    id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
-    restaurant_name: { type: DataTypes.STRING, allowNull: false },
-    address: { type: DataTypes.STRING, allowNull: false },
-    contact: { type: DataTypes.STRING, allowNull: false },
-    createdAt: { type: DataTypes.DATE },
-    updatedAt: { type: DataTypes.DATE },
-},
-    { tableName: 'restaurants', sequelize, timestamps: true ,createdAt:"createdAT",updatedAt:"updatedAt"});
-export type RestaurantCreationAttributes = CreationAttributes<RestaurantModel>
+export type RestaurantCreationAttributes = CreationAttributes<RestaurantModel>;
 export default RestaurantModel;
